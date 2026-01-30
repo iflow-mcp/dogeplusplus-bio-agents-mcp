@@ -33,8 +33,7 @@ logging.basicConfig(level=logging.INFO)
 
 load_dotenv(find_dotenv())
 
-mcp_server = FastMCP(os.environ["PDB_MCP_HOST"],
-                     port=os.environ["PDB_MCP_PORT"])
+mcp_server = FastMCP("protein_data_bank_mcp")
 
 tools = [
     structural_assembly_description,
@@ -58,3 +57,6 @@ tools = [
 
 for tool in tools:
     mcp_server.tool()(tool)
+
+def main():
+    mcp_server.run(transport="stdio")

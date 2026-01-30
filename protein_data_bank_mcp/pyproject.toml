@@ -1,5 +1,5 @@
 [project]
-name = "protein_data_bank_mcp"
+name = "iflow-mcp_dogeplusplus_protein_data_bank_mcp"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -12,6 +12,9 @@ dependencies = [
     "python-dotenv>=1.0.1",
     "biopython>=1.85",
 ]
+
+[project.scripts]
+protein_data_bank_mcp = "protein_data_bank_mcp.server:main"
 
 [build-system]
 requires = [ "hatchling",]
